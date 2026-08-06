@@ -1,0 +1,209 @@
+:root {
+  color-scheme: light dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #1a1a1a;
+  font-family: 'Space Mono', 'Courier New', monospace;
+  padding: 2rem 1rem;
+}
+
+#app {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.status {
+  color: #eee;
+  font-size: 1rem;
+}
+
+.landing {
+  text-align: center;
+  color: #eee;
+  max-width: 320px;
+}
+
+.landing h1 {
+  font-size: 1.75rem;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.5rem;
+}
+
+.landing p {
+  color: #aaa;
+  margin-bottom: 1.5rem;
+}
+
+.login-button {
+  display: inline-block;
+  background: #1db954;
+  color: #000;
+  text-decoration: none;
+  font-weight: 700;
+  padding: 0.75rem 1.5rem;
+  border-radius: 999px;
+  font-family: inherit;
+}
+
+.login-button:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+
+.error-state {
+  text-align: center;
+  color: #eee;
+}
+
+.retry-button {
+  margin-top: 1rem;
+  background: transparent;
+  border: 1px solid #eee;
+  color: #eee;
+  padding: 0.5rem 1.25rem;
+  font-family: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.retry-button:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+
+.receipt {
+  width: 300px;
+  background: #fdfdf8;
+  color: #222;
+  padding: 1.5rem 1.25rem;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+}
+
+.receipt-header {
+  text-align: center;
+  border-bottom: 1px dashed #999;
+  padding-bottom: 1rem;
+  margin-bottom: 1rem;
+}
+
+.receipt-header h1 {
+  font-size: 1.25rem;
+  letter-spacing: 0.1em;
+  margin: 0 0 0.5rem;
+}
+
+.receipt-header p {
+  font-size: 0.75rem;
+  margin: 0;
+}
+
+.line-items {
+  list-style: none;
+  margin: 0 0 1rem;
+  padding: 0;
+  border-bottom: 1px dashed #999;
+}
+
+.line-item {
+  padding: 0.5rem 0;
+  font-size: 0.8rem;
+}
+
+.line-item-row {
+  display: flex;
+  gap: 0.5rem;
+  align-items: baseline;
+}
+
+.item-number {
+  color: #888;
+  flex: 0 0 auto;
+}
+
+.item-name {
+  flex: 1 1 auto;
+  overflow-wrap: break-word;
+}
+
+.item-price {
+  flex: 0 0 auto;
+}
+
+.item-artist {
+  color: #777;
+  font-size: 0.7rem;
+  padding-left: 1.5rem;
+}
+
+.line-item.empty {
+  text-align: center;
+  color: #777;
+}
+
+.receipt-total {
+  margin-bottom: 1rem;
+}
+
+.total-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.85rem;
+  padding: 0.15rem 0;
+}
+
+.total-row:last-child {
+  font-weight: 700;
+  border-top: 1px dashed #999;
+  margin-top: 0.25rem;
+  padding-top: 0.5rem;
+}
+
+.thank-you {
+  text-align: center;
+  font-size: 0.8rem;
+  letter-spacing: 0.05em;
+  margin: 0 0 1rem;
+}
+
+.barcode {
+  height: 40px;
+  background: repeating-linear-gradient(
+    90deg,
+    #222 0px,
+    #222 2px,
+    transparent 2px,
+    transparent 5px,
+    #222 5px,
+    #222 6px,
+    transparent 6px,
+    transparent 10px
+  );
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .receipt {
+    animation: receipt-in 0.3s ease-out;
+  }
+}
+
+@keyframes receipt-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
