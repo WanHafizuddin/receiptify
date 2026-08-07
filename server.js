@@ -32,6 +32,13 @@ app.use(session({
 
   app.get('/callback', async (req, res) => {
     const { code, state, error } = req.query;
+    console.log('[callback debug]', {
+      sessionID: req.sessionID,
+      hasCookieHeader: Boolean(req.headers.cookie),
+      cookieHeaderPreview: req.headers.cookie ? req.headers.cookie.slice(0, 20) : null,
+      sessionOauthState: req.session.oauthState,
+      queryState: state,
+    });
     if (!state || state !== req.session.oauthState) {
       res.status(400).send('State mismatch');
       return;
