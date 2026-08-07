@@ -12,6 +12,8 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 export function createApp({ clientId, clientSecret, redirectUri, sessionSecret, fetchImpl = fetch }) {
   const app = express();
 
+  app.set('trust proxy', 1);
+  
   app.use(session({
     secret: sessionSecret,
     resave: false,
