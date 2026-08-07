@@ -133,7 +133,7 @@ if (isMain) {
   const app = createApp({
     clientId: process.env.SPOTIFY_CLIENT_ID,
     clientSecret: process.env.SPOTIFY_CLIENT_SECRET,
-    redirectUri: `http://127.0.0.1:${port}/callback`,
+    redirectUri: process.env.REDIRECT_URI || `http://127.0.0.1:${port}/callback`,
     sessionSecret: process.env.SESSION_SECRET,
   });
 

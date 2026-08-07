@@ -4,7 +4,8 @@ Date: 2026-08-07
 
 ## Summary
 
-A web app that turns a user's Spotify top tracks into a receipt-styled
+A web app that turns a user's Spo
+tify top tracks into a receipt-styled
 graphic. Node.js + Express backend, vanilla HTML/CSS/JS frontend (no
 framework), ES modules throughout.
 
