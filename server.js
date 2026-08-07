@@ -18,7 +18,7 @@ app.use(session({
   secret: sessionSecret,
   resave: false,
   saveUninitialized: false,
-  cookie: { httpOnly: true, sameSite: 'lax', secure: true },
+  cookie: { httpOnly: true, sameSite: 'none', secure: true },
 }));
 
   app.use(express.static(path.join(__dirname, 'public')));
