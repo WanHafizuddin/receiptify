@@ -13,13 +13,13 @@ export function createApp({ clientId, clientSecret, redirectUri, sessionSecret, 
   const app = express();
 
   app.set('trust proxy', 1);
-  
-  app.use(session({
-    secret: sessionSecret,
-    resave: false,
-    saveUninitialized: false,
-    cookie: { httpOnly: true, sameSite: 'lax' },
-  }));
+
+app.use(session({
+  secret: sessionSecret,
+  resave: false,
+  saveUninitialized: false,
+  cookie: { httpOnly: true, sameSite: 'lax', secure: true },
+}));
 
   app.use(express.static(path.join(__dirname, 'public')));
 
